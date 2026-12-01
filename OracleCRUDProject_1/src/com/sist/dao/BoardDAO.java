@@ -263,5 +263,38 @@ public class BoardDAO {
 	   }
 	   return bCheck;
    }
+   // 수정 
+   public BoardVO boardUpdateData(int no)
+   {
+	   BoardVO vo=new BoardVO();
+	   try
+	   {
+		   getConnection();
+		   String sql="SELECT no,name,subject,content "
+			  +"FROM board "
+			  +"WHERE no=?";
+		   ps=conn.prepareStatement(sql);
+		   ps.setInt(1, no);
+		   
+		   ResultSet rs=ps.executeQuery();
+		   rs.next(); // ROW => 한개인 경우 , ROW 여러개 => while
+		   // 값을 채운다 
+		   vo.setNo(rs.getInt(1));
+		   vo.setName(rs.getString(2));
+		   vo.setSubject(rs.getString(3));
+		   vo.setContent(rs.getString(4));
+		   
+		   rs.close();
+	   }catch(Exception ex)
+	   {
+		   ex.printStackTrace();
+	   }
+	   finally
+	   {
+		   disConnection();
+	   }
+	   return vo;
+   }
+   // 게시판 수정 
    
 }

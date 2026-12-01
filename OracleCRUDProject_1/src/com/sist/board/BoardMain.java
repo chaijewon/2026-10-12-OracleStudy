@@ -53,6 +53,9 @@ implements ActionListener,MouseListener // JavaScript
     	
     	bDelete.b1.addActionListener(this);// 삭제
     	bDelete.b2.addActionListener(this);// 취소
+    	
+    	bUpdate.b1.addActionListener(this);// 수정
+    	bUpdate.b2.addActionListener(this);// 취소
     }
     public void listPrint()
     {
@@ -193,6 +196,18 @@ implements ActionListener,MouseListener // JavaScript
 			card.show(getContentPane(), "DELETE");//<a>
 		}
 		// 상세보기 = 수정 
+		else if(e.getSource()==bDetail.b1)
+		{
+			String no=bDetail.no.getText();
+			BoardDAO dao=BoardDAO.getIntance();
+			BoardVO vo=dao.boardUpdateData(Integer.parseInt(no));
+			bUpdate.nameTf.setText(vo.getName());
+			bUpdate.subTf.setText(vo.getSubject());
+			bUpdate.ta.setText(vo.getContent());
+			
+			// 화면 이동 
+			card.show(getContentPane(), "UPDATE");
+		}
 		/*
 		 *    insert / delete / detail => list 
 		 *    update => detail 
@@ -230,6 +245,16 @@ implements ActionListener,MouseListener // JavaScript
 				bDelete.pf.setText("");
 				bDelete.pf.requestFocus();
 			}
+		}
+		
+		// 수정 취소 
+		else if(e.getSource()==bUpdate.b2) // 취소 
+		{
+			card.show(getContentPane(), "DETAIL");
+		}
+		else if(e.getSource()==bUpdate.b1) // 실제 수정
+		{
+			
 		}
 	}
 	@Override
