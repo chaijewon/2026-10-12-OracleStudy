@@ -296,5 +296,51 @@ public class BoardDAO {
 	   return vo;
    }
    // 게시판 수정 
+   public boolean boardUpdate(BoardVO vo)
+   {
+	   boolean bCheck=false;
+	   try
+	   {
+		   // 1. 연결 
+		   getConnection();
+		   // 2. SQL문장 
+		   String sql="SELECT pwd FROM board "
+				     +"WHERE no=?";
+		   // 3. 오라클 전송 
+		   ps=conn.prepareStatement(sql);
+		   // 4. ?에 값을 채운다 
+		   ps.setInt(1, vo.getNo());
+		   // 5. 실행후 => 결과값 받기
+		   ResultSet rs=ps.executeQuery();
+		   rs.next(); // 데이터가 있는 곳으로 커서 이동 
+		   String db_pwd=rs.getString(1);
+		   rs.close();
+		   
+		   if(db_pwd.equals(vo.getPwd()))
+		   {
+			   // 수정 
+			   sql="UPDATE board SET "
+				  +"name=?,subject=?,content=? "
+				  +"WHERE no=?";
+			   ps=conn.prepareStatement(sql);
+			   ps.setString(1, vo.getName());
+			   ps.setString(2, vo.getSubject());
+			   ps.setString(3, vo.getContent());
+			   ps.setInt(4, vo.getNo());
+			   
+			   ps.executeUpdate();
+			   
+			   bCheck=true;
+		   }
+	   }catch(Exception ex)
+	   {
+		   ex.printStackTrace();
+	   }
+	   finally
+	   {
+		   disConnection();
+	   }
+	   return bCheck;
+   }
    
 }

@@ -204,7 +204,7 @@ implements ActionListener,MouseListener // JavaScript
 			bUpdate.nameTf.setText(vo.getName());
 			bUpdate.subTf.setText(vo.getSubject());
 			bUpdate.ta.setText(vo.getContent());
-			
+			bUpdate.pwdPf.setText("");
 			// 화면 이동 
 			card.show(getContentPane(), "UPDATE");
 		}
@@ -254,8 +254,76 @@ implements ActionListener,MouseListener // JavaScript
 		}
 		else if(e.getSource()==bUpdate.b1) // 실제 수정
 		{
+			String name=bUpdate.nameTf.getText();
+			if(name.trim().length()<1)
+			{
+				bUpdate.nameTf.requestFocus();
+				return;
+			}
+			String subject=bUpdate.subTf.getText();
+			if(subject.trim().length()<1)
+			{
+				bUpdate.subTf.requestFocus();
+				return;
+			}
+			String content=bUpdate.ta.getText();
+			if(content.trim().length()<1)
+			{
+				bUpdate.ta.requestFocus();
+				return;
+			}
+			String pwd=String.valueOf(bUpdate.pwdPf.getPassword());
+			// JPasswordField => char[] getPassword()
+			// <input type=password name=pwd>
+			if(pwd.trim().length()<1)
+			{
+				bUpdate.pwdPf.requestFocus();
+				return;
+			}
+			// => NOT NULL을 설정시에는 반드시 설정
 			
+			// 모아서 데이터를 DAO=>오라클 
+			BoardVO vo=new BoardVO();
+			vo.setName(name);
+			vo.setSubject(subject);
+			vo.setContent(content);
+			vo.setPwd(pwd);
+			vo.setNo(Integer.parseInt(bDetail.no.getText()));
+			
+			BoardDAO dao=BoardDAO.getIntance();
+			boolean bCheck=dao.boardUpdate(vo);
+			
+			if(bCheck==true)
+			{
+				
+				// 문제 발생 
+				detailPrint(vo.getNo());
+				card.show(getContentPane(), "DETAIL");
+			}
+			else
+			{
+				JOptionPane.showMessageDialog(this, "비밀번호가 틀립니다");
+				bUpdate.pwdPf.setText("");
+				bUpdate.pwdPf.requestFocus();
+			}
 		}
+	}
+	public void detailPrint(int no)
+	{
+		BoardDAO dao=BoardDAO.getIntance();
+		BoardVO vo=
+				dao.boardDetailData(no);
+		//System.out.println(vo);
+		// BoardDetail에 출력한다 
+		// 값을 채운 후에 이동 
+		bDetail.no.setText(String.valueOf(vo.getNo()));
+		bDetail.name.setText(vo.getName());
+		bDetail.sub.setText(vo.getSubject());
+		bDetail.day.setText(vo.getRegdate().toString());
+		bDetail.ta.setText(vo.getContent());
+		bDetail.hit.setText(String.valueOf(vo.getHit()));
+		
+		card.show(getContentPane(), "DETAIL");
 	}
 	@Override
 	public void mouseClicked(MouseEvent e) {
@@ -266,20 +334,7 @@ implements ActionListener,MouseListener // JavaScript
 			{
 				int row=bList.table.getSelectedRow();
 				String no=bList.model.getValueAt(row, 0).toString();
-				BoardDAO dao=BoardDAO.getIntance();
-				BoardVO vo=
-						dao.boardDetailData(Integer.parseInt(no));
-				//System.out.println(vo);
-				// BoardDetail에 출력한다 
-				// 값을 채운 후에 이동 
-				bDetail.no.setText(String.valueOf(vo.getNo()));
-				bDetail.name.setText(vo.getName());
-				bDetail.sub.setText(vo.getSubject());
-				bDetail.day.setText(vo.getRegdate().toString());
-				bDetail.ta.setText(vo.getContent());
-				bDetail.hit.setText(String.valueOf(vo.getHit()));
-				
-				card.show(getContentPane(), "DETAIL");
+				detailPrint(Integer.parseInt(no));
 			}
 		}
 	}
