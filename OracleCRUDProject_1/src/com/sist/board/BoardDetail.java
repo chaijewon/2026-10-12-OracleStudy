@@ -72,8 +72,8 @@ public class BoardDetail extends JPanel
     	 b1=new JButton("수정");
     	 b2=new JButton("삭제");
     	 b3=new JButton("목록");
-    	 b4=new JButton("답변");
-    	 p.add(b4);p.add(b1);p.add(b2);p.add(b3);
+    	 
+    	 p.add(b1);p.add(b2);p.add(b3);
     	 p.setBounds(100, 440, 485, 35);
     	 add(p);
    }

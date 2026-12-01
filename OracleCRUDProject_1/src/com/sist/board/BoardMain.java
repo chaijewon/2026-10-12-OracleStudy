@@ -47,6 +47,12 @@ implements ActionListener,MouseListener // JavaScript
     	bInsert.b2.addActionListener(this);//취소 
     	bInsert.b1.addActionListener(this);//글쓰기
     	
+    	bDetail.b1.addActionListener(this);// 수정
+    	bDetail.b2.addActionListener(this);// 삭제
+    	bDetail.b3.addActionListener(this);// 목록 
+    	
+    	bDelete.b1.addActionListener(this);// 삭제
+    	bDelete.b2.addActionListener(this);// 취소
     }
     public void listPrint()
     {
@@ -106,6 +112,10 @@ implements ActionListener,MouseListener // JavaScript
 		// <a href="insert.jsp">글쓰기</a>
 		else if(e.getSource()==bList.inBtn)
 		{
+			bInsert.nameTf.setText("");
+			bInsert.subTf.setText("");
+			bInsert.ta.setText("");
+			bInsert.pwdPf.setText("");
 			card.show(getContentPane(),"INSERT");
 		}
 		
@@ -170,6 +180,57 @@ implements ActionListener,MouseListener // JavaScript
 				// JSP => response.sendRedirect("list.jsp")
 			}
 		}
+		// 상세보기 = 목록
+		else if(e.getSource()==bDetail.b3)
+		{
+			listPrint();
+			card.show(getContentPane(), "LIST");
+		}
+		// 상세보기 = 삭제 
+		else if(e.getSource()==bDetail.b2)
+		{
+			bDelete.pf.setText("");
+			card.show(getContentPane(), "DELETE");//<a>
+		}
+		// 상세보기 = 수정 
+		/*
+		 *    insert / delete / detail => list 
+		 *    update => detail 
+		 */
+		else if(e.getSource()==bDelete.b2) 
+		{
+			listPrint();
+			card.show(getContentPane(), "LIST");
+		}
+		else if(e.getSource()==bDelete.b1)
+		{
+			// 비밀번호 
+			String pwd=String.valueOf(bDelete.pf.getPassword());
+			if(pwd.trim().length()<1)
+			{
+				bDelete.pf.requestFocus();
+				return;
+			}
+			
+			// 번호 
+			String no=bDetail.no.getText();
+			
+			// DAO 연결 
+			BoardDAO dao=BoardDAO.getIntance();
+			boolean bCheck=
+				dao.boardDelete(Integer.parseInt(no), pwd);
+			if(bCheck==true)
+			{
+				listPrint();
+				card.show(getContentPane(), "LIST");
+			}
+			else
+			{
+				JOptionPane.showMessageDialog(this, "비밀번호가 틀립니다");
+				bDelete.pf.setText("");
+				bDelete.pf.requestFocus();
+			}
+		}
 	}
 	@Override
 	public void mouseClicked(MouseEvent e) {
@@ -185,6 +246,15 @@ implements ActionListener,MouseListener // JavaScript
 						dao.boardDetailData(Integer.parseInt(no));
 				//System.out.println(vo);
 				// BoardDetail에 출력한다 
+				// 값을 채운 후에 이동 
+				bDetail.no.setText(String.valueOf(vo.getNo()));
+				bDetail.name.setText(vo.getName());
+				bDetail.sub.setText(vo.getSubject());
+				bDetail.day.setText(vo.getRegdate().toString());
+				bDetail.ta.setText(vo.getContent());
+				bDetail.hit.setText(String.valueOf(vo.getHit()));
+				
+				card.show(getContentPane(), "DETAIL");
 			}
 		}
 	}

@@ -227,5 +227,41 @@ public class BoardDAO {
    }
    // 5-4 수정 ==> UPDATE => (VO , no)
    // 5-5 삭제 ==> DELETE => no
+   public boolean boardDelete(int no,String pwd)
+   {
+	   boolean bCheck=false;
+	   try
+	   {
+		   getConnection();
+		   String sql="SELECT pwd FROM board "
+				     +"WHERE no=?";
+		   ps=conn.prepareStatement(sql);
+		   // ?에 값을 채운다 
+		   ps.setInt(1, no);
+		   ResultSet rs=ps.executeQuery();
+		   rs.next();
+		   String db_pwd=rs.getString(1);
+		   rs.close();
+		   // 비밀번호가 같으면 
+		   if(db_pwd.equals(pwd))
+		   {
+			   // 게시물 삭제 
+			   sql="DELETE FROM board "
+				  +"WHERE no=?";
+			   ps=conn.prepareStatement(sql);
+			   ps.setInt(1, no);
+			   ps.executeUpdate();
+			   bCheck=true; // 화면을 List로 이동
+		   }
+	   }catch(Exception ex)
+	   {
+		   ex.printStackTrace();
+	   }
+	   finally
+	   {
+		   disConnection();
+	   }
+	   return bCheck;
+   }
    
 }
