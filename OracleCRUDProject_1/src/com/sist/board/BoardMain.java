@@ -9,7 +9,7 @@ import com.sist.dao.BoardDAO;
 import com.sist.dao.BoardVO;
 // JFrame / JButton => HTML 
 public class BoardMain extends JFrame
-implements ActionListener // JavaScript 
+implements ActionListener,MouseListener // JavaScript 
 {
     BoardList bList=new BoardList();
     BoardInsert bInsert=new BoardInsert();
@@ -41,8 +41,11 @@ implements ActionListener // JavaScript
     	bList.prevBtn.addActionListener(this);
     	bList.nextBtn.addActionListener(this);
     	bList.inBtn.addActionListener(this);
+    	bList.table.addMouseListener(this);
+    	
     	
     	bInsert.b2.addActionListener(this);//취소 
+    	bInsert.b1.addActionListener(this);//글쓰기
     	
     }
     public void listPrint()
@@ -114,6 +117,96 @@ implements ActionListener // JavaScript
 		}
 		
 		// 글쓰기
+		else if(e.getSource()==bInsert.b1)
+		{
+			// <input type=text name="name">
+			// 유효성 검사 => 웹 (자바스크립트 => Spring)
+			String name=bInsert.nameTf.getText();
+			if(name.trim().length()<1)
+			{
+				bInsert.nameTf.requestFocus();
+				return;
+			}
+			String subject=bInsert.subTf.getText();
+			if(subject.trim().length()<1)
+			{
+				bInsert.subTf.requestFocus();
+				return;
+			}
+			String content=bInsert.ta.getText();
+			if(content.trim().length()<1)
+			{
+				bInsert.ta.requestFocus();
+				return;
+			}
+			String pwd=String.valueOf(bInsert.pwdPf.getPassword());
+			// JPasswordField => char[] getPassword()
+			// <input type=password name=pwd>
+			if(pwd.trim().length()<1)
+			{
+				bInsert.pwdPf.requestFocus();
+				return;
+			}
+			// => NOT NULL을 설정시에는 반드시 설정
+			
+			// 모아서 데이터를 DAO=>오라클 
+			BoardVO vo=new BoardVO();
+			vo.setName(name);
+			vo.setSubject(subject);
+			vo.setContent(content);
+			vo.setPwd(pwd);
+			
+			BoardDAO dao=BoardDAO.getIntance();
+			int result=dao.boardInsert(vo);
+			
+			if(result==0)
+			{
+				JOptionPane.showMessageDialog(this, "데이터 추가에 오류가 발생하였습니다");
+			}
+			else
+			{
+				listPrint();
+				card.show(getContentPane(), "LIST");
+				// JSP => response.sendRedirect("list.jsp")
+			}
+		}
+	}
+	@Override
+	public void mouseClicked(MouseEvent e) {
+		// TODO Auto-generated method stub
+		if(e.getSource()==bList.table)
+		{
+			if(e.getClickCount()==2) // 더블 클릭
+			{
+				int row=bList.table.getSelectedRow();
+				String no=bList.model.getValueAt(row, 0).toString();
+				BoardDAO dao=BoardDAO.getIntance();
+				BoardVO vo=
+						dao.boardDetailData(Integer.parseInt(no));
+				//System.out.println(vo);
+				// BoardDetail에 출력한다 
+			}
+		}
+	}
+	@Override
+	public void mousePressed(MouseEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
+	@Override
+	public void mouseReleased(MouseEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
+	@Override
+	public void mouseEntered(MouseEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
+	@Override
+	public void mouseExited(MouseEvent e) {
+		// TODO Auto-generated method stub
+		
 	}
 
 }

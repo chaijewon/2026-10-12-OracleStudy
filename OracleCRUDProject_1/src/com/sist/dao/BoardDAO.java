@@ -60,6 +60,7 @@ public class BoardDAO {
     *         | DAO / VO는 변경이 없다 
     *      컬렉션 => 데이터를 모아서 전송 
     */
+   // selectList(sql,매개변수(?),VO)
    public List<BoardVO> boardList(int page)
    {
 	   List<BoardVO> list=new ArrayList<BoardVO>();
@@ -107,7 +108,7 @@ public class BoardDAO {
 	   }
 	   return list;
    }
-   // 5-1-1
+   // 5-1-1 => selectOne(String sql)
    public int boardTotalPage()
    {
 	   int total=0;
@@ -137,11 +138,39 @@ public class BoardDAO {
    }
    // 5-2 추가 ==> INSERT  BoardVO: 게시물 1개
    // 리턴형 / 매개변수 
-   public void boardInsert(BoardVO vo)
+   public int boardInsert(BoardVO vo)
    {
+	   int result=0;
 	   try
 	   {
+		   // 1. 연결 
+		   getConnection();
+		   // 2. SQL문장 
+		   String sql="INSERT INTO board(no,name,subject,content,pwd) "
+		   		+ "VALUES((SELECT NVL(MAX(no)+1,1) FROM board),?,"
+		   		+ "?,?,?)";
+		   // 3. 오라클 전송 
+		   // 오라클 / 자바 연동 ==> ;은 자동 생성 , LIKE 
+		   ps=conn.prepareStatement(sql);
+		   // ?에 값을 채운다 
+		   ps.setString(1, vo.getName());
+		   ps.setString(2, vo.getSubject());
+		   ps.setString(3, vo.getContent());
+		   ps.setString(4, vo.getPwd());
 		   
+		   result=ps.executeUpdate();
+		   
+		   /*
+		    *   데이터가 변경이 되는 경우 : INSERT , UPDATE , DELETE
+		    *      => int executeUpdate()
+		    *   데이터가 변경이 없는 경우 : SELECT
+		    *      => ResultSet executeQuery()
+		    *      
+		    *   => executeUpdate() VS executeQuery()
+		    *         |
+		    *       commit() => AutoCommit()
+		    *          
+		    */
 	   }catch(Exception ex)
 	   {
 		   ex.printStackTrace();
@@ -150,8 +179,52 @@ public class BoardDAO {
 	   {
 		   disConnection();
 	   }
+	   return result;
    }
    // 5-3 상세보기 ==> WHERE => VO , no
+   // 메소드는 언제 만드는지 
+   // 한가지 기능 => 재사용 
+   // 반복이 많은 경우 
+   // 다른 클래스와 연결 
+   public BoardVO boardDetailData(int no)
+   {
+	   BoardVO vo=new BoardVO();
+	   try
+	   {
+		   getConnection();
+		   String sql="UPDATE board SET "
+				     +"hit=hit+1 "
+				     +"WHERE no=?";
+		   ps=conn.prepareStatement(sql);
+		   ps.setInt(1, no);
+		   ps.executeUpdate(); // 조회수 증가 
+		   
+		   sql="SELECT no,name,subject,content,regdate,hit "
+			  +"FROM board "
+			  +"WHERE no=?";
+		   ps=conn.prepareStatement(sql);
+		   ps.setInt(1, no);
+		   
+		   ResultSet rs=ps.executeQuery();
+		   rs.next(); // ROW => 한개인 경우 , ROW 여러개 => while
+		   // 값을 채운다 
+		   vo.setNo(rs.getInt(1));
+		   vo.setName(rs.getString(2));
+		   vo.setSubject(rs.getString(3));
+		   vo.setContent(rs.getString(4));
+		   vo.setRegdate(rs.getDate(5));
+		   vo.setHit(rs.getInt(6));
+		   rs.close();
+	   }catch(Exception ex)
+	   {
+		   ex.printStackTrace();
+	   }
+	   finally
+	   {
+		   disConnection();
+	   }
+	   return vo;
+   }
    // 5-4 수정 ==> UPDATE => (VO , no)
    // 5-5 삭제 ==> DELETE => no
    
