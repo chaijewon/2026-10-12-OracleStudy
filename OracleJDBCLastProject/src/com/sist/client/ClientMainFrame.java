@@ -4,7 +4,9 @@ import java.util.*;
 import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
-public class ClientMainFrame extends JFrame{
+public class ClientMainFrame extends JFrame
+implements ActionListener
+{
     MenuPanel mp=new MenuPanel();
     ControllerPanel cp=new ControllerPanel(); // 화면 변경 <jsp:include>
     public ClientMainFrame()
@@ -17,8 +19,9 @@ public class ClientMainFrame extends JFrame{
     	
     	setSize(850, 700);
     	setVisible(true);
-    	
-    	
+    	setDefaultCloseOperation(EXIT_ON_CLOSE);
+    	mp.b1.addActionListener(this);
+    	mp.b3.addActionListener(this);
     }
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
@@ -27,6 +30,18 @@ public class ClientMainFrame extends JFrame{
 			UIManager.setLookAndFeel("com.jtattoo.plaf.mcwin.McWinLookAndFeel");
 		}catch(Exception ex) {}
         new ClientMainFrame();
+	}
+	@Override
+	public void actionPerformed(ActionEvent e) {
+		// TODO Auto-generated method stub
+		if(e.getSource()==mp.b1)
+		{
+			cp.cardChange("HOME");
+		}
+		else if(e.getSource()==mp.b3)
+		{
+			cp.cardChange("FOODFIND");
+		}
 	}
 
 }

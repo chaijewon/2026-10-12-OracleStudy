@@ -175,5 +175,72 @@ public class FoodDAO {
 	  // 2. 실제 출력 데이터 
 	  return vo;
   }
-  // 3. 예약 ==> DML 사용 여부 
+  // 3. 검색 
+  public List<FoodVO> foodFindData(int page,String category,String fd)
+  {
+	  List<FoodVO> list=new ArrayList<FoodVO>();
+	  try
+	  {
+		  conn=db.getConnection();
+		  String sql="SELECT no,poster,name,address,type,score "
+				    +"FROM food "
+				    +"WHERE "+category+" LIKE '%'||?||'%' "
+				    +"OFFSET ? ROWS FETCH NEXT 20 ROWS ONLY";
+		  // ? => setString(1,"type") => 'type'	 
+		  ps=conn.prepareStatement(sql);
+		  // ?에 값을 채운다 
+		  ps.setString(1, fd);
+		  ps.setInt(2, (page-1)*20);
+		  
+		  // 결과값 읽기 
+		  ResultSet rs=ps.executeQuery();
+		  while(rs.next())
+		  {
+			  FoodVO vo=new FoodVO();
+			  vo.setNo(rs.getInt(1));
+			  vo.setPoster(rs.getString(2));
+			  vo.setName(rs.getString(3));
+			  vo.setAddress(rs.getString(4));
+			  vo.setType(rs.getString(5));
+			  vo.setScore(rs.getDouble(6));
+			  list.add(vo);
+		  }
+		  rs.close();
+	  }catch(Exception ex)
+	  {
+		  ex.printStackTrace();
+	  }
+	  finally
+	  {
+		  db.disConnection(conn, ps);
+	  }
+	  return list;
+  }
+  // 3-1 총페이지
+  public int foodFindTotalPage(String category,String fd)
+  {
+	  int total=0;
+	  try
+	  {
+		  conn=db.getConnection();
+		  String sql="SELECT CEIL(COUNT(*)/20) "
+				    +"FROM food "
+				    +"WHERE "+category+" LIKE '%'||?||'%'";
+		  ps=conn.prepareStatement(sql);
+		  ps.setString(1, fd);
+		  ResultSet rs=ps.executeQuery();
+		  rs.next();
+		  total=rs.getInt(1);
+		  rs.close();
+	  }catch(Exception ex)
+	  {
+		  ex.printStackTrace();
+	  }
+	  finally
+	  {
+		  db.disConnection(conn, ps);
+	  }
+	  return total;
+  }
+  // 4. 예약 ==> DML 사용 여부 => 회원가입 / 로그인 
 }
