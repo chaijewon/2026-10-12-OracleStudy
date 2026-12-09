@@ -21,7 +21,12 @@ implements ActionListener
     	setVisible(true);
     	setDefaultCloseOperation(EXIT_ON_CLOSE);
     	mp.b1.addActionListener(this);
+    	mp.b2.addActionListener(this);
     	mp.b3.addActionListener(this);
+    	
+//    	login.cancelBtn.addActionListener(this);
+//    	login.joinBtn.addActionListener(this);
+//    	login.loginBtn.addActionListener(this);
     }
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
@@ -38,10 +43,24 @@ implements ActionListener
 		{
 			cp.cardChange("HOME");
 		}
+		else if(e.getSource()==mp.b2)
+		{
+			cp.cardChange("JOIN");
+		}
 		else if(e.getSource()==mp.b3)
 		{
 			cp.cardChange("FOODFIND");
 		}
+//		else if(e.getSource()==login.joinBtn)
+//		{
+//			login.setVisible(false);
+//			setVisible(true);
+//			cp.cardChange("JOIN");
+//		}
+//		else if(e.getSource()==login.cancelBtn)
+//		{
+//			System.exit(0);
+//		}
 	}
 
 }

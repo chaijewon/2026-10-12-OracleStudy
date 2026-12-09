@@ -7,10 +7,15 @@ public class ControllerPanel extends JPanel{
 	HomePanel hp;
 	FoodDetailPanel fdp;
 	FoodFindPanel ffp;
+	JoinPanel jp;
+	LoginPanel lp;
 	CardLayout card=new CardLayout();
     public ControllerPanel()
     {
     	setLayout(card);
+    	lp=new LoginPanel(this);
+    	add("LOGIN",lp);	
+    	
     	hp=new HomePanel(this);
     	add("HOME",hp);
     	
@@ -19,6 +24,9 @@ public class ControllerPanel extends JPanel{
     	
     	ffp=new FoodFindPanel(this);
     	add("FOODFIND",ffp);
+    	
+    	jp=new JoinPanel(this);
+    	add("JOIN",jp);
     }
     public void cardChange(String type)
     {
