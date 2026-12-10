@@ -8,7 +8,7 @@ import javax.swing.table.*;
 import com.sist.dao.*;
 import com.sist.vo.*;
 public class PostFindForm extends JFrame
-implements ActionListener
+implements ActionListener,MouseListener
 {
     JTextField tf;
     JButton b1,b2;
@@ -49,6 +49,7 @@ implements ActionListener
     	b1.addActionListener(this);
     	b2.addActionListener(this);
     	tf.addActionListener(this);
+    	table.addMouseListener(this);
     	
     }
 //    public static void main(String[] args) {
@@ -100,4 +101,42 @@ implements ActionListener
 			}
 		}
 	}
+@Override
+public void mouseClicked(MouseEvent e) {
+	// TODO Auto-generated method stub
+	if(e.getSource()==table)
+	{
+		if(e.getClickCount()==2)
+		{
+			int row=table.getSelectedRow();
+			String zip=model.getValueAt(row, 0).toString();
+			String addr=model.getValueAt(row, 1).toString();
+			
+			jp.posttf.setText(zip);
+			jp.addrtf1.setText(addr);
+			
+			setVisible(false);
+		}
+	}
+}
+@Override
+public void mousePressed(MouseEvent e) {
+	// TODO Auto-generated method stub
+	
+}
+@Override
+public void mouseReleased(MouseEvent e) {
+	// TODO Auto-generated method stub
+	
+}
+@Override
+public void mouseEntered(MouseEvent e) {
+	// TODO Auto-generated method stub
+	
+}
+@Override
+public void mouseExited(MouseEvent e) {
+	// TODO Auto-generated method stub
+	
+}
 }
