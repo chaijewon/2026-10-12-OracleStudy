@@ -14,8 +14,10 @@ implements ActionListener
     JComboBox box;
     JPasswordField pf;
     ControllerPanel cp;
+    IdCheckForm icf;
     public JoinPanel(ControllerPanel cp)
     {
+    	icf=new IdCheckForm(this);
     	this.cp=cp;
     	setLayout(null);
     	tLa=new JLabel("회원 가입",JLabel.CENTER);
@@ -159,6 +161,19 @@ implements ActionListener
 	    if(e.getSource()==b4)
 	    {
 	    	cp.cardChange("HOME");
+	    }
+	    else if(e.getSource()==b1)
+	    {
+	    	icf.tf.setText("");
+	        icf.setVisible(true);	
+	    }
+	    else if(e.getSource()==b2)
+	    {
+	    	
+	    }
+	    else if(e.getSource()==b3)
+	    {
+	    	
 	    }
 	}
 }
