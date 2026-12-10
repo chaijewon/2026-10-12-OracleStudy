@@ -15,9 +15,11 @@ implements ActionListener
     JPasswordField pf;
     ControllerPanel cp;
     IdCheckForm icf;
+    PostFindForm pff;
     public JoinPanel(ControllerPanel cp)
     {
     	icf=new IdCheckForm(this);
+    	pff=new PostFindForm(this);
     	this.cp=cp;
     	setLayout(null);
     	tLa=new JLabel("회원 가입",JLabel.CENTER);
@@ -169,7 +171,8 @@ implements ActionListener
 	    }
 	    else if(e.getSource()==b2)
 	    {
-	    	
+	    	pff.tf.setText("");
+	    	pff.setVisible(true);
 	    }
 	    else if(e.getSource()==b3)
 	    {
