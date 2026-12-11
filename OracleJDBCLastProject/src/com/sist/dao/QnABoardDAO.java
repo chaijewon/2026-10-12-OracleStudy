@@ -118,6 +118,44 @@ public class QnABoardDAO {
 	  }
   }
   // 상세보기 
+  public QnABoardVO qnaDetailData(int no)
+  {
+	  QnABoardVO vo=new QnABoardVO();
+	  try
+	  {
+		  conn=db.getConnection();
+		  String sql="UPDATE qnaboard SET "
+				    +"hit=hit+1 "
+				    +"WHERE no=?";
+		  ps=conn.prepareStatement(sql);
+		  ps.setInt(1, no);
+		  ps.executeUpdate();
+		  
+		  
+		  sql="SELECT no,name,subject,content,hit,regdate "
+		     +"FROM qnaboard "
+			 +"WHERE no=?";
+		  ps=conn.prepareStatement(sql);
+		  ps.setInt(1, no);
+		  ResultSet rs=ps.executeQuery();
+		  rs.next();
+		  vo.setNo(rs.getInt(1));
+		  vo.setName(rs.getString(2));
+		  vo.setSubject(rs.getString(3));
+		  vo.setContent(rs.getString(4));
+		  vo.setHit(rs.getInt(5));
+		  vo.setRegdate(rs.getDate(6));
+		  rs.close();
+	  }catch(Exception ex)
+	  {
+		  ex.printStackTrace();
+	  }
+	  finally
+	  {
+		  db.disConnection(conn, ps);
+	  }
+	  return vo;
+  }
   // 답변 
   // 수정 
   // 삭제  ==> CRUD 
