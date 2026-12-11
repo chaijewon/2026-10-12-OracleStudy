@@ -9,6 +9,8 @@ public class ControllerPanel extends JPanel{
 	FoodFindPanel ffp;
 	JoinPanel jp;
 	LoginPanel lp;
+	BoardList bList;
+	BoardInsert bInsert;
 	CardLayout card=new CardLayout();
     public ControllerPanel()
     {
@@ -27,6 +29,12 @@ public class ControllerPanel extends JPanel{
     	
     	jp=new JoinPanel(this);
     	add("JOIN",jp);
+    	
+    	bList=new BoardList(this);
+    	add("LIST",bList);
+    	
+    	bInsert=new BoardInsert(this);
+    	add("INSERT",bInsert);
     }
     public void cardChange(String type)
     {

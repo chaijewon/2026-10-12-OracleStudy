@@ -2,15 +2,21 @@ package com.sist.client;
 import java.awt.Font;
 
 import javax.swing.*;
+
+import com.sist.dao.QnABoardDAO;
+import com.sist.vo.QnABoardVO;
+
 import java.awt.event.*;
-public class BoardInsert extends JPanel{
+public class BoardInsert extends JPanel implements ActionListener{
     JLabel titleLa,nameLa,subLa,contLa,pwdLa;
     JTextField nameTf,subTf;
     JPasswordField pwdPf;
     JTextArea ta;
     JButton b1,b2;
-     public BoardInsert()
+    ControllerPanel cp;
+     public BoardInsert(ControllerPanel cp)
     {
+    	this.cp=cp;
         titleLa=new JLabel("글쓰기",JLabel.CENTER);// <table>
     	titleLa.setFont(new Font("맑은 고딕",Font.BOLD,30)); //<h3></h3>
     	setLayout(null);
@@ -50,6 +56,58 @@ public class BoardInsert extends JPanel{
     	p.add(b1);p.add(b2);
     	p.setBounds(100, 435, 535, 35);
     	add(p);
-    	    	
+    	
+    	b1.addActionListener(this);
+    	b2.addActionListener(this);
     }
+	 @Override
+	 public void actionPerformed(ActionEvent e) {
+		// TODO Auto-generated method stub
+		if(e.getSource()==b1)
+		{
+			String name=nameTf.getText();
+			if(name.trim().length()<1)
+			{
+				nameTf.requestFocus();
+				return;
+			}
+			
+			String subject=subTf.getText();
+			if(subject.trim().length()<1)
+			{
+				subTf.requestFocus();
+				return;
+			}
+			
+			String content=ta.getText();
+			if(content.trim().length()<1)
+			{
+				ta.requestFocus();
+				return;
+			}
+			
+			String pwd=new String(pwdPf.getPassword());
+			if(pwd.trim().length()<1)
+			{
+				pwdPf.requestFocus();
+				return;
+			}
+			
+			QnABoardVO vo=new QnABoardVO();
+			vo.setName(name);
+			vo.setSubject(subject);
+			vo.setContent(content);
+			vo.setPwd(pwd);
+			
+			QnABoardDAO dao=QnABoardDAO.getInstance();
+			dao.qnaInsert(vo);
+			
+			cp.bList.boardList();
+			cp.cardChange("LIST");
+		}
+		else if(e.getSource()==b2)
+		{
+			cp.cardChange("LIST");
+		}
+	 }
 }

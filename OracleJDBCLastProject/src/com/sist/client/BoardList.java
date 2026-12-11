@@ -2,17 +2,25 @@ package com.sist.client;
 import java.awt.*;// List
 import javax.swing.*;
 import javax.swing.table.*;
+
+import com.sist.dao.QnABoardDAO;
+import com.sist.vo.QnABoardVO;
+
 import java.awt.event.*;
 import java.util.List;
-public class BoardList extends JPanel{
+public class BoardList extends JPanel implements ActionListener{
     JButton inBtn,prevBtn,nextBtn;
     JLabel pageLa,titleLa;
     JTable table;
     DefaultTableModel model;
     TableColumn column;
-    public BoardList()
+    ControllerPanel cp;
+    int curpage=1;
+    int totalpage=0;
+    QnABoardDAO dao=QnABoardDAO.getInstance();
+    public BoardList(ControllerPanel cp)
     {
-    	
+    	this.cp=cp;
     	inBtn=new JButton("새글");    	
         prevBtn=new JButton("이전");
     	nextBtn=new JButton("다음");
@@ -83,8 +91,42 @@ public class BoardList extends JPanel{
     	p.add(pageLa);
     	p.add(nextBtn);
     	
+    	
     	p.setBounds(100, 450, 600, 35);
     	add(p);
     	
+    	boardList();
+    	inBtn.addActionListener(this);
    }
+    public void boardList()
+    {
+    	for(int i=model.getRowCount()-1;i>=0;i--)
+    	{
+    		model.removeRow(i);
+    	}
+    	
+    	List<QnABoardVO> list=dao.qnaListData(curpage);
+    	totalpage=dao.qnaTotalPage();
+    	
+    	for(QnABoardVO vo:list)
+    	{
+    		String[] data= {
+    			String.valueOf(vo.getNo()),
+    			vo.getSubject(),
+    			vo.getName(),
+    			vo.getRegdate().toString(),
+    			String.valueOf(vo.getHit())
+    		};
+    		model.addRow(data);
+    	}
+    	pageLa.setText(curpage +" page / "+totalpage+" pages");
+    }
+	@Override
+	public void actionPerformed(ActionEvent e) {
+		// TODO Auto-generated method stub
+		if(e.getSource()==inBtn)
+		{
+			cp.cardChange("INSERT");
+		}
+	}
 }

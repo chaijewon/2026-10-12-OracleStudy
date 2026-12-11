@@ -23,6 +23,7 @@ implements ActionListener
     	mp.b1.addActionListener(this);
     	mp.b2.addActionListener(this);
     	mp.b3.addActionListener(this);
+    	mp.b7.addActionListener(this);
     	
 //    	login.cancelBtn.addActionListener(this);
 //    	login.joinBtn.addActionListener(this);
@@ -50,6 +51,10 @@ implements ActionListener
 		else if(e.getSource()==mp.b3)
 		{
 			cp.cardChange("FOODFIND");
+		}
+		else if(e.getSource()==mp.b7)
+		{
+			cp.cardChange("LIST");
 		}
 //		else if(e.getSource()==login.joinBtn)
 //		{

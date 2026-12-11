@@ -18,6 +18,6 @@ public class MenuPanel extends JPanel{
 	   b5.setEnabled(false);
 	   setLayout(new GridLayout(1,9,5,5));
 	   add(b1);add(b2);add(b3);add(b4);add(b5);
-	   add(b5);add(b7);add(b8);add(b9);
+	   add(b6);add(b7);add(b8);add(b9);
    }
 }
