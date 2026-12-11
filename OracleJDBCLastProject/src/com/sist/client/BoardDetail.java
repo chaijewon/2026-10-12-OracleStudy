@@ -2,6 +2,10 @@ package com.sist.client;
 import java.awt.Color;
 import java.awt.Font;
 import javax.swing.*;
+
+import com.sist.dao.QnABoardDAO;
+import com.sist.vo.QnABoardVO;
+
 import java.awt.event.*;
 public class BoardDetail extends JPanel
 {
@@ -9,10 +13,10 @@ public class BoardDetail extends JPanel
      JLabel name,no,sub,day,hit;
      JTextArea ta;
      JButton b1,b2,b3,b4; // 수정 / 삭제 / 목록
-     
-     public  BoardDetail()
+     ControllerPanel cp;
+     public  BoardDetail(ControllerPanel cp)
      {
-    	 
+    	 this.cp=cp;
     	 titleLa=new JLabel("내용보기",JLabel.CENTER);// <table>
      	 titleLa.setFont(new Font("맑은 고딕",Font.BOLD,30)); //<h3></h3>
      	 
@@ -77,4 +81,15 @@ public class BoardDetail extends JPanel
     	 p.setBounds(100, 440, 485, 35);
     	 add(p);
    }
+     public void detailPrint(int no)
+     {
+    	 QnABoardDAO dao=QnABoardDAO.getInstance();
+    	 QnABoardVO vo=dao.qnaDetailData(no);
+    	 this.no.setText(String.valueOf(vo.getNo()));
+    	 name.setText(vo.getName());
+    	 sub.setText(vo.getSubject());
+    	 ta.setText(vo.getContent());
+    	 hit.setText(String.valueOf(vo.getHit()));
+    	 day.setText(vo.getRegdate().toString());
+     }
  }

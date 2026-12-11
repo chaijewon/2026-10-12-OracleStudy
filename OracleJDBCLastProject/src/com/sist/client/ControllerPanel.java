@@ -11,6 +11,7 @@ public class ControllerPanel extends JPanel{
 	LoginPanel lp;
 	BoardList bList;
 	BoardInsert bInsert;
+	BoardDetail bDetail;
 	CardLayout card=new CardLayout();
     public ControllerPanel()
     {
@@ -35,6 +36,9 @@ public class ControllerPanel extends JPanel{
     	
     	bInsert=new BoardInsert(this);
     	add("INSERT",bInsert);
+    	
+    	bDetail=new BoardDetail(this);
+    	add("DETAIL",bDetail);
     }
     public void cardChange(String type)
     {

@@ -8,7 +8,7 @@ import com.sist.vo.QnABoardVO;
 
 import java.awt.event.*;
 import java.util.List;
-public class BoardList extends JPanel implements ActionListener{
+public class BoardList extends JPanel implements ActionListener,MouseListener{
     JButton inBtn,prevBtn,nextBtn;
     JLabel pageLa,titleLa;
     JTable table;
@@ -97,6 +97,7 @@ public class BoardList extends JPanel implements ActionListener{
     	
     	boardList();
     	inBtn.addActionListener(this);
+    	table.addMouseListener(this);
    }
     public void boardList()
     {
@@ -128,5 +129,39 @@ public class BoardList extends JPanel implements ActionListener{
 		{
 			cp.cardChange("INSERT");
 		}
+	}
+	@Override
+	public void mouseClicked(MouseEvent e) {
+		// TODO Auto-generated method stub
+		if(e.getSource()==table)
+		{
+			if(e.getClickCount()==2)
+			{
+				int row=table.getSelectedRow();
+				String no=model.getValueAt(row, 0).toString();
+				cp.bDetail.detailPrint(Integer.parseInt(no));
+				cp.cardChange("DETAIL");
+			}
+		}
+	}
+	@Override
+	public void mousePressed(MouseEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
+	@Override
+	public void mouseReleased(MouseEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
+	@Override
+	public void mouseEntered(MouseEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
+	@Override
+	public void mouseExited(MouseEvent e) {
+		// TODO Auto-generated method stub
+		
 	}
 }
