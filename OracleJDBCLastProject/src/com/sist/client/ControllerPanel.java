@@ -13,6 +13,7 @@ public class ControllerPanel extends JPanel{
 	BoardInsert bInsert;
 	BoardDetail bDetail;
 	BoardReply bReply;
+	BoardDelete bDelete;
 	CardLayout card=new CardLayout();
     public ControllerPanel()
     {
@@ -43,6 +44,10 @@ public class ControllerPanel extends JPanel{
     	
     	bReply=new BoardReply(this);
     	add("REPLY",bReply);
+    	
+    	bDelete=new BoardDelete(this);
+    	add("DELETE",bDelete);
+    	// this는 인스턴스메소드 / 생성자에서만 사용이 가능 
     }
     public void cardChange(String type)
     {

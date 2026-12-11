@@ -237,5 +237,82 @@ public class QnABoardDAO {
 	  }
   }
   // 수정 
-  // 삭제  ==> CRUD 
+  // 삭제  ==> CRUD ==> 스프링에서 => @Transactional 
+  // 모든 SQL문장을 한개로 취급 => 기능하개당 => SQL여러개일 수 있다 
+  public boolean qnaDelete(int no,String pwd)
+  {
+	  boolean bCheck=false;
+	  try
+	  {
+		  conn=db.getConnection();
+		  conn.setAutoCommit(false);
+		  // 1. 비밀번호 확인 
+		  String sql="SELECT pwd,root,depth "
+				    +"FROM qnaboard "
+				    +"WHERE no=?";
+		  ps=conn.prepareStatement(sql);
+		  ps.setInt(1, no);
+		  ResultSet rs=ps.executeQuery();
+		  rs.next();
+		  String db_pwd=rs.getString(1);
+		  int root=rs.getInt(2);
+		  int depth=rs.getInt(3);
+		  rs.close();
+		  
+		  if(db_pwd.equals(pwd))
+		  {
+			  bCheck=true;
+			  
+			  if(depth==0)
+			  {
+				  sql="DELETE FROM qnaboard "
+					 +"WHERE no=?";
+				  ps=conn.prepareStatement(sql);
+				  ps.setInt(1, no);
+				  ps.executeUpdate();
+			  }
+			  else
+			  {
+				  String msg="관리자가 삭제한 게시물입니다";
+				  sql="UPDATE qnaboard SET "
+					 +"subject=?,content=? "
+					 +"WHERE no=?";
+				  ps=conn.prepareStatement(sql);
+				  ps.setString(1, msg);
+				  ps.setString(2, msg);
+				  ps.setInt(3, no);
+				  ps.executeUpdate();
+			  }
+			  
+			  sql="UPDATE qnaboard SET "
+				 +"depth=depth-1 "
+				 +"WHERE no=?";
+			  ps=conn.prepareStatement(sql);
+			  ps.setInt(1, root);
+			  ps.executeUpdate();
+		  }
+		  // 2. root , depth 읽기 
+		  // 3. depth==0 / depth!=0 
+		  //    DELETE     UPDATE 
+		  // 4. depth감소 =>  일괄 처리 => 금융권  
+		  conn.commit();
+	  }catch(Exception ex)
+	  {
+		  ex.printStackTrace();
+		  try
+		  {
+			  conn.rollback();
+		  }catch(Exception e) {}
+	  }
+	  finally
+	  {
+		  try
+		  {
+			  conn.setAutoCommit(true);
+		  }catch(Exception e) {}
+		  
+		  db.disConnection(conn, ps);
+	  }
+	  return bCheck;
+  }
 }

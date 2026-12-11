@@ -9,9 +9,11 @@ public class BoardDelete extends JPanel
 	JLabel titleLa,la,noLa;
 	JPasswordField pf;
 	JButton b1,b2;
-        public BoardDelete()
+	ControllerPanel cp;
+    public BoardDelete(ControllerPanel cp)
 	{
-		 		 titleLa=new JLabel("삭제하기",JLabel.CENTER);// <table>
+    	 this.cp=cp;
+		 titleLa=new JLabel("삭제하기",JLabel.CENTER);// <table>
     	 titleLa.setFont(new Font("맑은 고딕",Font.BOLD,30)); //<h3></h3>
     	 setLayout(null);
    	     titleLa.setBounds(10, 15, 620, 50);

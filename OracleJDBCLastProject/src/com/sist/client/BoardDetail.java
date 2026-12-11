@@ -84,6 +84,7 @@ public class BoardDetail extends JPanel implements ActionListener
     	 
     	 b4.addActionListener(this);
     	 b3.addActionListener(this);
+    	 b2.addActionListener(this);
    }
      public void detailPrint(int no)
      {
@@ -107,6 +108,10 @@ public class BoardDetail extends JPanel implements ActionListener
 		else if(e.getSource()==b4)
 		{
 			cp.cardChange("REPLY");
+		}
+		else if(e.getSource()==b2)
+		{
+			cp.cardChange("DELETE");
 		}
 	 }
  }
