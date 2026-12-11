@@ -111,9 +111,22 @@ public class BoardList extends JPanel implements ActionListener,MouseListener{
     	
     	for(QnABoardVO vo:list)
     	{
+    		String s="";
+    		if(vo.getGroup_tab()!=0)
+    		{
+    			for(int i=0;i<vo.getGroup_tab();i++)
+    			{
+    				s+="  ";
+    			}
+    			s+="☞ "+vo.getSubject();
+    		}
+    		else
+    		{
+    			s=vo.getSubject();
+    		}
     		String[] data= {
     			String.valueOf(vo.getNo()),
-    			vo.getSubject(),
+    			s,
     			vo.getName(),
     			vo.getRegdate().toString(),
     			String.valueOf(vo.getHit())

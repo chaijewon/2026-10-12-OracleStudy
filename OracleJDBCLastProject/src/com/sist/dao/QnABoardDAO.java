@@ -157,6 +157,85 @@ public class QnABoardDAO {
 	  return vo;
   }
   // 답변 
+  /*                      gi  gs  gt  root  depth 
+   *    AAAAAA            1    0   0
+   *       => KKKKKK       1    1   1
+   *      => KKKKK        1    2   1
+   *      => DDDDD        1    3   1
+   *      => BBBBBB       1    4   1  gs+1 gt+1
+   *      
+   *        => CCCCCC     1    5   2  
+   */
+  // 대댓글 
+  public void qnaReplyInsert(int pno,QnABoardVO vo)
+  {
+	  try
+	  {
+		  // 1. 연결 
+		  conn=db.getConnection();
+		  conn.setAutoCommit(false); // 트랜잭션 
+		  // 2. SQL 문장 여러개 
+		  String sql="SELECT group_id,group_step,group_tab "
+				    +"FROM qnaboard "
+				    +"WHERE no=?";
+		  ps=conn.prepareStatement(sql);
+		  ps.setInt(1, pno);
+		  ResultSet rs=ps.executeQuery();
+		  rs.next();
+		  int gi=rs.getInt(1);
+		  int gs=rs.getInt(2);
+		  int gt=rs.getInt(3);
+		  rs.close();
+		  
+		  // 변경 => UPDATE 
+		  sql="UPDATE qnaboard SET "
+		     +"group_step=group_step+1 "
+			 +"WHERE group_id=? AND group_step>?";
+		  ps=conn.prepareStatement(sql);
+		  ps.setInt(1, gi);
+		  ps.setInt(2, gs);
+		  ps.executeUpdate();
+		  // 실제 => INSERT 
+		  // 값을 채운다 
+		  sql="INSERT INTO qnaboard(no,name,subject,content,pwd,"
+			  +"group_id,group_step,group_tab,root) "
+			  +"VALUES(qna_no_seq.nextval,?,?,?,?,?,?,?,?)";
+		  ps=conn.prepareStatement(sql);
+		  ps.setString(1, vo.getName());
+		  ps.setString(2, vo.getSubject());
+		  ps.setString(3, vo.getContent());
+		  ps.setString(4, vo.getPwd());
+		  ps.setInt(5, gi);
+		  ps.setInt(6, gs+1);
+		  ps.setInt(7, gt+1);
+		  ps.setInt(8, pno);
+		  ps.executeUpdate();
+		  // depth => UPDATE
+		  
+		  sql="UPDATE qnaboard SET "
+		     +"depth=depth+1 "
+			 +"WHERE no=?";
+		  ps=conn.prepareStatement(sql);
+		  ps.setInt(1, pno);
+		  ps.executeUpdate();
+		  conn.commit(); // 모든 명령어 수행 => 오라클에 저장 
+	  }catch(Exception ex)
+	  {
+		  ex.printStackTrace();
+		  try
+		  {
+			  conn.rollback(); // 모든 명령어 취소 
+		  }catch(Exception e) {}
+	  }
+	  finally
+	  {
+		  try
+		  {
+			  conn.setAutoCommit(true);// 원상복귀
+		  }catch(Exception ex) {}
+		  db.disConnection(conn, ps);
+	  }
+  }
   // 수정 
   // 삭제  ==> CRUD 
 }
