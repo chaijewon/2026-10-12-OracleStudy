@@ -124,6 +124,22 @@ public class MainClass {
          *   toList() : 데이터를 List로 묶어주는 경우 
          *   ***groupby() : 그룹별 처리 
          */
+        // 통계 
+        System.out.println("======== 총합 reduce ======");
+        int total=list.stream()
+        		       .map(EmpVO::getSal)
+        		       .reduce(0, Integer::sum);
+        System.out.println(total);
+        
+        double avg=list.stream()
+        		       .mapToInt(EmpVO::getSal)
+        		       .average()
+        		       .orElse(0);
+        System.out.println(avg);
+        
+        // 데이터베이스 검색 SQL로 처리 
+        // Stream => 검색된 결과를 가공할때 주로 사용 
+        // Group BY 
         
 	}
 
