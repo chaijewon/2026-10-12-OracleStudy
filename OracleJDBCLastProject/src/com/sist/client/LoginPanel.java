@@ -129,6 +129,8 @@ implements ActionListener
 					cp.cmf.mp.b8.setVisible(true);
 					cp.cmf.mp.b2.setText("회원수정");
 				}
+				cp.cmf.setTitle(name);
+				cp.cmf.mp.setVisible(true);
 				cp.cardChange("HOME");
 			}
 		}

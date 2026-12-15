@@ -25,6 +25,7 @@ implements ActionListener
     	mp.b2.addActionListener(this);
     	mp.b3.addActionListener(this);
     	mp.b7.addActionListener(this);
+    	mp.setVisible(false);
     	
 //    	login.cancelBtn.addActionListener(this);
 //    	login.joinBtn.addActionListener(this);
