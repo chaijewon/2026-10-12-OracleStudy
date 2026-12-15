@@ -111,7 +111,7 @@ implements ActionListener,MouseListener
 		   FoodVO vo=list.get(i);
 		   try
 		   {
-			   URI uri=new URI("https://www.menupan.com"+vo.getPoster());
+			   URI uri=new URI("http://www.menupan.com"+vo.getPoster());
 			   URL url=uri.toURL();
 			   
 			   Image image=

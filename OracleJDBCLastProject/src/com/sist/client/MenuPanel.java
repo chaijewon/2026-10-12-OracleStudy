@@ -10,14 +10,14 @@ public class MenuPanel extends JPanel{
    JButton b6=new JButton("커뮤니티");
    JButton b7=new JButton("묻고답하기");
    JButton b8=new JButton("마이페이지");
-   JButton b9=new JButton("관리자페이지");
+   
    public MenuPanel()
    {
 	   b8.setVisible(false);
-	   b9.setVisible(false);
+	  
 	   b5.setEnabled(false);
 	   setLayout(new GridLayout(1,9,5,5));
 	   add(b1);add(b2);add(b3);add(b4);add(b5);
-	   add(b6);add(b7);add(b8);add(b9);
+	   add(b6);add(b7);add(b8);
    }
 }

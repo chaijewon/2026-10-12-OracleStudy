@@ -22,7 +22,7 @@ public class MemberDAO {
 	   {
 		   conn=db.getConnection();
 		   String sql="SELECT COUNT(*) FROM member "
-				     +"WHERE id=?";
+				     +"WHERE id=?"; // xml
 		   ps=conn.prepareStatement(sql);
 		   ps.setString(1, id);
 		   ResultSet rs=ps.executeQuery();
@@ -98,5 +98,135 @@ public class MemberDAO {
 		   db.disConnection(conn, ps);
 	   }
 	   return count;
+   }
+   /*
+    *   <insert id="memberInsert" parameterType="MemberVO">
+	    INSERT INTO member VALUES(
+	      #{id}, 
+	      #{pwd},
+	      #{name},
+	      #{sex},
+	      #{birthday},
+	      #{email},
+	      #{post},
+	      #{addr1},
+	      #{addr2},
+	      #{phone},
+	      #{content},
+	      'n',
+	      SYSDATE
+	    )
+	    </insert>
+    */
+   // 회원가입 
+   /*
+    *   JDBC = DBCP = MyBatis 
+    *   -----------   
+    *   JSP = MVC = SpringBoot
+    *   
+    *   JavaScript (바닐라 JS) = Vue = React = Next 
+    *   
+    *   
+    *   
+    */
+   public int memberInsert(MemberVO vo)
+   {
+	   int res=0;
+	   try
+	   {
+		   conn=db.getConnection(); // ssf.openSession()
+		   String sql="INSERT INTO member VALUES("
+		   		+ "?,"
+		   		+ "?,"
+		   		+ "?,"
+		   		+ "?,"
+		   		+ "?,"
+		   		+ "?,"
+		   		+ "?,"
+		   		+ "?,"
+		   		+ "?,"
+		   		+ "?,"
+		   		+ "?,"
+		   		+ "'n',"
+		   		+ "SYSDATE"
+		   		+ ")";
+		   ps=conn.prepareStatement(sql);
+		   // ?에 값을 채운다 
+		   ps.setString(1, vo.getId());
+		   ps.setString(2, vo.getPwd());
+		   ps.setString(3, vo.getName());
+		   ps.setString(4, vo.getSex());
+		   ps.setString(5, vo.getBirthday());
+		   
+		   ps.setString(6, vo.getEmail());
+		   ps.setString(7, vo.getPost());
+		   ps.setString(8, vo.getAddr1());
+		   ps.setString(9, vo.getAddr2());
+		   ps.setString(10, vo.getPhone());
+		   ps.setString(11, vo.getContent());
+		   
+		   res=ps.executeUpdate();
+	   }catch(Exception ex)
+	   {
+		   ex.printStackTrace();
+	   }
+	   finally
+	   {
+		   db.disConnection(conn, ps); // session.close()
+	   }
+	   return res;
+   }
+   // 로그인 
+   public String isLogin(String id,String pwd)
+   {
+	   String result="";
+	   try
+	   {
+		   conn=db.getConnection();
+		   String sql="SELECT COUNT(*) FROM member "
+				     +"WHERE id=?";
+		   ps=conn.prepareStatement(sql);
+		   ps.setString(1, id);
+		   ResultSet rs=ps.executeQuery();
+		   rs.next();
+		   int count=rs.getInt(1);
+		   rs.close();
+		   
+		   if(count==0) // ID가 없는 경우 
+		   {
+			   result="NOID";
+		   }
+		   else // ID가 있는 경우 
+		   {
+			   sql="SELECT pwd,name,admin FROM member "
+				  +"WHERE id=?";
+			   ps=conn.prepareStatement(sql);
+			   ps.setString(1, id);
+			   rs=ps.executeQuery();
+			   rs.next();
+			   String db_pwd=rs.getString(1);
+			   String name=rs.getString(2);
+			   String admin=rs.getString(3);
+			   rs.close();
+			   
+			   if(db_pwd.equals(pwd))
+			   {
+				   result="OK|"+name+"|"+admin;
+				   // => WEB Session에 저장 
+			   }
+			   else
+			   {
+				   result="NOPWD";
+			   }
+		   }
+	   }catch(Exception ex)
+	   {
+		   ex.printStackTrace();
+	   }
+	   finally
+	   {
+		   db.disConnection(conn, ps);
+	   }
+	   return result;
    }
 }

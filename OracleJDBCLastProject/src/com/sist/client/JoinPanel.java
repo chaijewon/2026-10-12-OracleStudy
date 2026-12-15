@@ -1,6 +1,10 @@
 package com.sist.client;
 import java.util.*;
 import javax.swing.*;
+
+import com.sist.dao.MemberDAO;
+import com.sist.vo.MemberVO;
+
 import java.awt.*;
 import java.awt.event.*;
 public class JoinPanel extends JPanel
@@ -110,6 +114,7 @@ implements ActionListener
     	
     	addrtf1=new JTextField();
     	addrtf1.setBounds(265, 325, 450, 30);
+    	addrtf1.setEnabled(false);
     	add(addrtf1);
     	
     	aLa2=new JLabel("상세주소",JLabel.RIGHT);
@@ -176,6 +181,80 @@ implements ActionListener
 	    }
 	    else if(e.getSource()==b3)
 	    {
+	    	// id , pwd , name , sex , email , post , addr1, addr2 
+	    	// phone , content 
+	    	String id=idtf.getText();
+	    	if(id.trim().length()<1)
+	    	{
+	    		JOptionPane.showMessageDialog(this, "아이디중복체크를 하세요");
+	    		return;
+	    	}
+	    	String pwd=String.valueOf(pf.getPassword());
+	    	if(pwd.trim().length()<1)
+	    	{
+	    		pf.requestFocus();
+	    		return;
+	    	}
+	    	String name=nametf.getText();
+	    	if(name.trim().length()<1)
+	    	{
+	    		nametf.requestFocus();
+	    		return;
+	    	}
+	    	String sex="";
+	    	if(rb1.isSelected())
+	    	{
+	    		sex="남자";
+	    	}
+	    	else
+	    	{
+	    		sex="여자";
+	    	}
+	    	String birthday=birthtf.getText();
+	    	if(birthday.trim().length()<1)
+	    	{
+	    		// 2000-01-20
+	    		birthtf.requestFocus();
+	    		return;
+	    	}
+	    	String email=emailtf.getText();
+	    	String post=posttf.getText();
+	    	if(post.trim().length()<1)
+	    	{
+	    		JOptionPane.showMessageDialog(this, "우편번호를 검색하세요");
+	    		return;
+	    	}
+	    	String addr1=addrtf1.getText();
+	    	String addr2=addrtf2.getText();
+	    	
+	    	String phone=teltf.getText();
+	    	
+	    	String content=cta.getText();
+	    	
+	    	MemberVO vo=new MemberVO();
+	    	vo.setId(id);
+	    	vo.setName(name);
+	    	vo.setPwd(pwd);
+	    	vo.setSex(sex);
+	    	vo.setEmail(email);
+	    	vo.setPost(post);
+	    	vo.setBirthday(birthday);
+	    	vo.setAddr1(addr1);
+	    	vo.setAddr2(addr2);
+	    	vo.setPhone(phone);
+	    	vo.setContent(content);
+	    	
+	    	MemberDAO dao=MemberDAO.getInstance();
+	    	int res=dao.memberInsert(vo);
+	    	if(res==0)
+	    	{
+	    		JOptionPane.showMessageDialog(this, "회원가입에 실패하셨습니다");
+	    	}
+	    	else
+	    	{
+	    		JOptionPane.showMessageDialog(this, "회원가입에 성공하셨습니다");
+	    		cp.cardChange("LOGIN");
+	    	}
 	    	
 	    }
 	}

@@ -15,8 +15,10 @@ public class ControllerPanel extends JPanel{
 	BoardReply bReply;
 	BoardDelete bDelete;
 	CardLayout card=new CardLayout();
-    public ControllerPanel()
+	ClientMainFrame cmf;
+    public ControllerPanel(ClientMainFrame cmf)
     {
+    	this.cmf=cmf;
     	setLayout(card);
     	lp=new LoginPanel(this);
     	add("LOGIN",lp);	

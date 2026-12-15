@@ -8,9 +8,10 @@ public class ClientMainFrame extends JFrame
 implements ActionListener
 {
     MenuPanel mp=new MenuPanel();
-    ControllerPanel cp=new ControllerPanel(); // 화면 변경 <jsp:include>
+    ControllerPanel cp;
     public ClientMainFrame()
     {
+    	cp=new ControllerPanel(this);
     	setLayout(null);// 직접 배치 
     	mp.setBounds(10, 15 , 800, 50);
     	add(mp);
@@ -46,6 +47,17 @@ implements ActionListener
 		}
 		else if(e.getSource()==mp.b2)
 		{
+			cp.jp.idtf.setText("");
+			cp.jp.pf.setText("");
+			cp.jp.nametf.setText("");
+			cp.jp.emailtf.setText("");
+			cp.jp.posttf.setText("");
+			cp.jp.addrtf1.setText("");
+			cp.jp.addrtf2.setText("");
+			cp.jp.teltf.setText("");
+			cp.jp.cta.setText("");
+			cp.jp.birthtf.setText("");
+			cp.jp.rb1.setSelected(true);
 			cp.cardChange("JOIN");
 		}
 		else if(e.getSource()==mp.b3)
@@ -56,16 +68,7 @@ implements ActionListener
 		{
 			cp.cardChange("LIST");
 		}
-//		else if(e.getSource()==login.joinBtn)
-//		{
-//			login.setVisible(false);
-//			setVisible(true);
-//			cp.cardChange("JOIN");
-//		}
-//		else if(e.getSource()==login.cancelBtn)
-//		{
-//			System.exit(0);
-//		}
+        
 	}
 
 }
